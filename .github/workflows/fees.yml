@@ -1,0 +1,49 @@
+name: 當沖券差每日更新
+on:
+  workflow_run:
+    workflows: ["Update TWSE data"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/fees.py', '.github/workflows/fees.yml']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: daily-day-trading-fees
+jobs:
+  fees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 檢查兩市月報與日期
+        run: python3 scripts/fees.py
+      - name: 只發布券差檔，保留其他排程資料
+        id: save
+        if: success() || failure()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/fees-data.json
+          git diff --cached --quiet && exit 0
+          git commit -m '更新上市及上櫃每日當沖券差'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "saved=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: always() && steps.save.outputs.saved == 'true'
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
+        id: publish
+        if: always() && steps.save.outputs.saved == 'true'

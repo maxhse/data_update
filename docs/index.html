@@ -22,6 +22,7 @@ button,input,select,a.btn{font:inherit;color:var(--text)}button,a.btn,select,inp
 <body>
 <main class="wrap">
 <header class="top"><div><div class="eyebrow">TAIWAN EQUITY · MARGIN TRACKER</div><h1>停券標的追蹤</h1><p class="subtitle">上市證券停券資訊與近五個交易日融券、借券賣出餘額</p></div><button id="theme" type="button" aria-label="切換亮暗色">切換深色</button></header>
+<a href="fees.html" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding:12px 16px;background:var(--focus);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;text-decoration:none"><span><strong>當沖券差排行</strong>　<span id="feeHighlights" style="font-size:13px">上市＋上櫃 · 單日到近一個月 · 每日更新</span></span><strong style="color:var(--accent)">查看排行 →</strong></a>
 <a href="research.html" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none">
 <span><strong>融券回補與當沖券差回測</strong>　<span style="font-size:13px;color:var(--muted)">2020–2026 · 上市＋上櫃 · 三日回補組排除純股東常會後，原始期間 16 筆，樣本外僅 1 筆</span></span>
 <strong style="color:var(--accent)">查看研究 →</strong></a>
@@ -39,5 +40,16 @@ button,input,select,a.btn{font:inherit;color:var(--text)}button,a.btn,select,inp
 <footer class="foot"><span>資料來源：臺灣證券交易所 <a href="https://www.twse.com.tw/zh/trading/margin/bfi84u.html" target="_blank" rel="noopener">BFI84U（停券）</a> · <a href="https://www.twse.com.tw/zh/trading/margin/twt93u.html" target="_blank" rel="noopener">TWT93U（融券與借券賣出）</a></span><span>餘額沿用原始資料單位；「—」表示缺值，非零。</span></footer>
 </main>
 <script src="app.js?v=2"></script>
+<script>
+fetch('fees-data.json',{cache:'no-store'}).then(r=>r.json()).then(({markets:m})=>{
+ const days=Object.keys(m.twse).filter(d=>m.tpex[d]).sort().slice(-5),totals=new Map();
+ for(const d of days)for(const [code,name,q] of [...m.twse[d],...m.tpex[d]]){
+  if(!/^[1-9]\d{3}$/.test(code))continue;
+  totals.set(code,[name,(totals.get(code)?.[1]||0)+q]);
+ }
+ const top=[...totals.values()].sort((a,b)=>b[1]-a[1]).slice(0,3);
+ document.getElementById('feeHighlights').textContent='截至 '+days.at(-1)+' · 近 5 日　'+top.map(([name,q])=>name+' '+(q/1000).toLocaleString('zh-TW')+' 張').join('　');
+}).catch(()=>{});
+</script>
 </body>
 </html>
