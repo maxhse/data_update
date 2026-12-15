@@ -70,12 +70,36 @@ main{max-width:1440px;margin:auto;padding:22px 3%}a{color:var(--accent);text-dec
   .top > .data-heading, .hero > .data-heading { flex-basis: 100%; }
   .data-heading .heading-copy h1 { font-size: clamp(19px, 5.3vw, 26px); }
 }
-</style></head><body><main>
-<nav class="site-nav" aria-label="主導覽">
+</style><style>
+.site-nav.with-theme {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.site-nav.with-theme > #theme {
+  margin-inline-start: auto;
+  margin-block-end: 3px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  cursor: pointer;
+}
+.site-nav.with-theme > #theme:hover { background: var(--hover); }
+.site-nav.with-theme > #theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head><body><main>
+<nav class="site-nav with-theme" aria-label="主導覽">
   <a href="./" class="current">資料</a>
   <a href="backtests.html">回測</a>
+  <button id="theme">切換深色</button>
 </nav>
-<header class="data-actions"><button id="theme">切換深色</button></header>
 <div class="row hero"><div class="data-heading"><div class="heading-copy"><h1>當沖券差排行</h1><div class="sub" id="status">讀取交易所資料中…</div></div>
 <a class="data-switch" href="./">
   <span class="switch-copy"><span class="switch-label">切換到</span><strong>停券追蹤</strong></span>

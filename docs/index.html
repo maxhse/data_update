@@ -84,18 +84,43 @@ button,input,select,a.btn{font:inherit;color:var(--text)}button,a.btn,select,inp
   .data-heading .heading-copy h1 { font-size: clamp(19px, 5.3vw, 26px); }
 }
 </style>
+<style>
+.site-nav.with-theme {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.site-nav.with-theme > #theme {
+  margin-inline-start: auto;
+  margin-block-end: 3px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  cursor: pointer;
+}
+.site-nav.with-theme > #theme:hover { background: var(--hover); }
+.site-nav.with-theme > #theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
 </head>
 <body>
 <main class="wrap">
-<nav class="site-nav" aria-label="主導覽">
+<nav class="site-nav with-theme" aria-label="主導覽">
   <a href="./" aria-current="page">資料</a>
   <a href="backtests.html">回測</a>
+  <button id="theme" type="button" aria-label="切換亮暗色">切換深色</button>
 </nav>
 <header class="top"><div class="data-brand"><div class="eyebrow">TAIWAN EQUITY · MARGIN TRACKER</div><div class="data-heading"><div class="heading-copy"><h1>停券標的追蹤</h1><p class="subtitle">上市證券停券資訊與近五個交易日融券、借券賣出餘額</p></div>
 <a class="data-switch" href="fees.html">
   <span class="switch-copy"><span class="switch-label">切換到</span><strong>當沖券差</strong></span>
   <span class="switch-arrow" aria-hidden="true">→</span>
-</a></div></div><button id="theme" type="button" aria-label="切換亮暗色">切換深色</button></header>
+</a></div></div></header>
 <p class="data-preview"><strong>券差快覽</strong>　<span id="feeHighlights">上市＋上櫃 · 近 5 日排行</span></p>
 <section class="stats" aria-label="資料概況">
 <div class="stat"><div class="stat-label">停券標的</div><div class="stat-value" id="total">—</div><div class="stat-note">依 TWSE 公告清單</div></div>

@@ -24,13 +24,38 @@ li strong{color:var(--accent);font-size:16px}
 p{margin:3px 0 0;color:var(--muted);font-size:14px}
 button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
 </style>
+<style>
+.site-nav.with-theme {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.site-nav.with-theme > #theme {
+  margin-inline-start: auto;
+  margin-block-end: 3px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  cursor: pointer;
+}
+.site-nav.with-theme > #theme:hover { background: var(--hover); }
+.site-nav.with-theme > #theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
 </head>
 <body><main>
-<nav class="site-nav" aria-label="主導覽">
+<nav class="site-nav with-theme" aria-label="主導覽">
   <a href="./">資料</a>
   <a href="backtests.html" aria-current="page">回測</a>
+  <button id="theme" type="button">切換亮暗色</button>
 </nav>
-<header><h1>回測研究</h1><button id="theme" type="button">切換亮暗色</button></header>
+<header><h1>回測研究</h1></header>
 <section aria-labelledby="cover">
 <h2 id="cover">融券回補</h2>
 <ul>
