@@ -5,14 +5,53 @@
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text)}
 .wrap{max-width:1920px;margin:auto;padding:22px clamp(12px,2.5vw,36px) 28px}
 main{max-width:1440px;margin:auto;padding:22px 3%}a{color:var(--accent);text-decoration:none}button,input,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:0}button,select{cursor:pointer}button:hover,tbody tr:not(.detail):hover{background:var(--hover)}button.on{background:#175bb1;color:white;border-color:#175bb1}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{justify-content:flex-start;gap:6px}small,p,.sub,label{font-size:13px;color:var(--muted)}h1{font-size:28px;margin:0 0 5px}h2{font-size:17px;margin:0}p{margin:5px 0 10px}.hero{margin:24px 0 15px}section,article{border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:var(--shadow);padding:16px;margin-top:14px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}article strong{font-size:24px;display:block;margin:6px 0}article b{font-weight:600;color:var(--accent);margin-left:6px;font-size:15px}.scroll{overflow:auto;max-height:70vh}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:11px 13px;border-bottom:1px solid var(--line)}th{font-size:13px;position:sticky;top:0;z-index:3;background:var(--head);color:var(--muted)}.stock{position:sticky;left:0;text-align:left;background:var(--panel);z-index:2;box-shadow:1px 0 var(--line)}th.stock{z-index:4;background:var(--head)}td button,th button{border:0;background:none;padding:0;color:var(--accent);font-weight:600}.amount{font-weight:700;background:linear-gradient(to right,var(--focus) var(--w),transparent var(--w))}.detail{background:var(--surface)}.detail td{padding:7px 13px}.detail td:first-child{background:var(--surface);text-align:left;position:sticky;left:0}.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:end}label{display:grid;gap:4px}label select,label input{color:var(--text);font-size:15px;background:var(--surface)}.filters label{flex:1;min-width:130px}.flag{color:var(--danger)}.bars{display:flex;align-items:end;gap:2px;justify-content:flex-end;height:30px}.bars i{width:6px;background:var(--accent);border-radius:1px}.bars i.off{background:var(--line)}#more{margin:14px auto 0}details{margin:18px 0;color:var(--muted);font-size:14px}summary{cursor:pointer;font-weight:600}.tip{margin:12px 0;color:var(--muted);font-size:13px}#notice:not(:empty){border-left:3px solid var(--accent);padding:10px 14px;background:var(--focus);margin:10px 0}#end{padding:5px 7px} @media(max-width:780px){main{padding:12px 3%}section,article{padding:11px}.cards{grid-template-columns:1fr;gap:6px;margin-top:12px}article{margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}article strong{font-size:18px;margin:0}article .sub{width:100%}nav button{font-size:14px;padding:7px 10px}.hero{margin:14px 0 8px}td,th{padding:10px 8px}body{font-size:14px}.stock{max-width:152px;white-space:normal}.stock button{text-align:left}.filters label{min-width:44%}header a{font-size:13px}}
+</style>
+<style>
+.data-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 24px);
+  width: 100%;
+}
+.top > .data-heading,
+.hero > .data-heading { flex: 1 1 360px; min-width: 0; }
+.data-heading > .heading-copy { min-width: 0; }
+.data-heading .heading-copy h1 { margin: 0 0 5px; }
+.data-heading > a.data-switch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: clamp(104px, 23vw, 190px);
+  min-height: clamp(64px, 11vw, 82px);
+  padding: 9px;
+  border: 2px solid #134d91;
+  border-radius: 10px;
+  background: #185cac;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.data-heading > a.data-switch:visited { color: #fff; }
+.data-heading > a.data-switch:hover { background: #124782; }
+.data-heading > a.data-switch:focus-visible { outline: 2px solid var(--accent, #185cac); outline-offset: 3px; }
+.data-switch .switch-label { color: #fff; font-size: 12px; }
+.data-switch strong { color: #fff; font-size: clamp(16px, 2.3vw, 22px); white-space: nowrap; }
+@media (max-width: 520px) {
+  .top > .data-heading, .hero > .data-heading { flex-basis: 100%; }
+  .data-heading .heading-copy h1 { font-size: clamp(19px, 5.3vw, 26px); }
+}
 </style></head><body><main>
 <nav class="site-nav" aria-label="主導覽">
   <a href="./" class="current">資料</a>
   <a href="backtests.html">回測</a>
 </nav>
 <header class="data-actions"><button id="theme">切換深色</button></header>
-<div class="row hero"><div><div class="data-heading"><h1>當沖券差排行</h1>
-<a class="data-switch" href="./">切換到停券追蹤<span aria-hidden="true"> ⇄</span></a></div><div class="sub" id="status">讀取交易所資料中…</div></div><label>統計截止日<select id="end"></select></label></div>
+<div class="row hero"><div><div class="data-heading"><div class="heading-copy"><h1>當沖券差排行</h1><div class="sub" id="status">讀取交易所資料中…</div></div>
+<a class="data-switch" href="./"><span class="switch-label">切換到</span><strong>停券追蹤 <span aria-hidden="true">⇄</span></strong></a></div><label>統計截止日<select id="end"></select></label></div>
 <div id="notice"></div>
 <div id="body" hidden>
 <section><nav id="periods"><button data-n="1">單日</button><button data-n="3">近 3 日</button><button data-n="5">近 1 週</button><button data-n="10">近 2 週</button><button data-n="15">近 3 週</button><button data-n="month">近 1 個月</button></nav>

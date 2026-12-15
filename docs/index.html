@@ -19,6 +19,45 @@ button,input,select,a.btn{font:inherit;color:var(--text)}button,a.btn,select,inp
 .table-wrap{overflow:auto;max-height:calc(100dvh - 285px);min-height:200px;position:relative;isolation:isolate;scrollbar-color:var(--muted) var(--surface)}table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}th,td{white-space:nowrap;padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:14px;text-align:left}th:last-child,td:last-child{border-right:0}thead th{position:sticky;top:0;z-index:3;background:var(--head);font-weight:650;vertical-align:middle}thead button{border:0;padding:0;background:transparent;text-align:left;font-weight:inherit;border-radius:0;display:flex;flex-direction:column;gap:3px;min-width:100%;font-size:13px}thead button:hover{color:var(--accent)}.head-date{font-size:12px;color:var(--muted);font-weight:500}.sort-mark{font-size:10px;color:var(--muted)}tbody tr{--row:var(--panel)}tbody tr:nth-child(even){--row:var(--surface)}tbody tr:hover{--row:var(--hover)}td{background:var(--row)}td.num{text-align:right;min-width:112px}td.missing{color:var(--muted)}.fixed-code{position:sticky;left:0;width:var(--code);min-width:var(--code);max-width:var(--code);z-index:2;font-weight:680}.fixed-name{position:sticky;left:var(--code);width:var(--name);min-width:var(--name);max-width:var(--name);overflow:hidden;text-overflow:ellipsis;z-index:2;box-shadow:3px 0 4px #0000000b}thead .fixed-code,thead .fixed-name{z-index:5}.group-start{border-left:2px solid var(--line)}thead .latest{background:var(--focus);color:var(--accent)}td.latest{background:var(--focus-alt)}tbody tr:hover td.latest{background:var(--hover)}.status{padding:24px;text-align:center;color:var(--muted)}.error{color:var(--danger)}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:12px}.foot a{color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){.wrap{padding:14px 10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.stat{padding:10px 12px}.toolbar{padding:10px;gap:8px}.toolbar input{max-width:none;flex-basis:100%}.toolbar label{display:none}.count{margin-left:0}.table-wrap{max-height:66vh}.fixed-name{position:static;box-shadow:none;z-index:auto}thead .fixed-name{position:sticky;left:auto;z-index:3}th,td{padding:8px 10px;font-size:13px}.hint{padding:7px 10px}}
 </style>
+<style>
+.data-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 24px);
+  width: 100%;
+}
+.top > .data-heading,
+.hero > .data-heading { flex: 1 1 360px; min-width: 0; }
+.data-heading > .heading-copy { min-width: 0; }
+.data-heading .heading-copy h1 { margin: 0 0 5px; }
+.data-heading > a.data-switch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: clamp(104px, 23vw, 190px);
+  min-height: clamp(64px, 11vw, 82px);
+  padding: 9px;
+  border: 2px solid #134d91;
+  border-radius: 10px;
+  background: #185cac;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.data-heading > a.data-switch:visited { color: #fff; }
+.data-heading > a.data-switch:hover { background: #124782; }
+.data-heading > a.data-switch:focus-visible { outline: 2px solid var(--accent, #185cac); outline-offset: 3px; }
+.data-switch .switch-label { color: #fff; font-size: 12px; }
+.data-switch strong { color: #fff; font-size: clamp(16px, 2.3vw, 22px); white-space: nowrap; }
+@media (max-width: 520px) {
+  .top > .data-heading, .hero > .data-heading { flex-basis: 100%; }
+  .data-heading .heading-copy h1 { font-size: clamp(19px, 5.3vw, 26px); }
+}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -26,8 +65,8 @@ button,input,select,a.btn{font:inherit;color:var(--text)}button,a.btn,select,inp
   <a href="./" aria-current="page">資料</a>
   <a href="backtests.html">回測</a>
 </nav>
-<header class="top"><div><div class="eyebrow">TAIWAN EQUITY · MARGIN TRACKER</div><div class="data-heading"><h1>停券標的追蹤</h1>
-<a class="data-switch" href="fees.html">切換到當沖券差<span aria-hidden="true"> ⇄</span></a></div><p class="subtitle">上市證券停券資訊與近五個交易日融券、借券賣出餘額</p></div><button id="theme" type="button" aria-label="切換亮暗色">切換深色</button></header>
+<header class="top"><div><div class="eyebrow">TAIWAN EQUITY · MARGIN TRACKER</div><div class="data-heading"><div class="heading-copy"><h1>停券標的追蹤</h1><p class="subtitle">上市證券停券資訊與近五個交易日融券、借券賣出餘額</p></div>
+<a class="data-switch" href="fees.html"><span class="switch-label">切換到</span><strong>當沖券差 <span aria-hidden="true">⇄</span></strong></a></div><button id="theme" type="button" aria-label="切換亮暗色">切換深色</button></header>
 <p class="data-preview"><strong>券差快覽</strong>　<span id="feeHighlights">上市＋上櫃 · 近 5 日排行</span></p>
 <section class="stats" aria-label="資料概況">
 <div class="stat"><div class="stat-label">停券標的</div><div class="stat-value" id="total">—</div><div class="stat-note">依 TWSE 公告清單</div></div>
