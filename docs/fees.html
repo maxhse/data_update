@@ -19,27 +19,53 @@ main{max-width:1440px;margin:auto;padding:22px 3%}a{color:var(--accent);text-dec
 .data-heading > .heading-copy { min-width: 0; }
 .data-heading .heading-copy h1 { margin: 0 0 5px; }
 .data-heading > a.data-switch {
+  box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 2px;
-  width: clamp(104px, 23vw, 190px);
-  min-height: clamp(64px, 11vw, 82px);
-  padding: 9px;
-  border: 2px solid #134d91;
-  border-radius: 10px;
-  background: #185cac;
+  gap: 10px;
+  width: clamp(118px, 24vw, 218px);
+  min-height: clamp(64px, 11vw, 84px);
+  padding: 10px clamp(10px, 1.7vw, 18px);
+  border: 1px solid #295893;
+  border-radius: 14px;
+  background: linear-gradient(112deg, #143358, #1b4d83);
+  box-shadow: 0 3px 9px rgba(17, 52, 90, .18);
   color: #fff;
-  text-align: center;
   text-decoration: none;
-  line-height: 1.2;
+  line-height: 1.3;
+  transition: background .15s ease, box-shadow .15s ease;
 }
 .data-heading > a.data-switch:visited { color: #fff; }
-.data-heading > a.data-switch:hover { background: #124782; }
-.data-heading > a.data-switch:focus-visible { outline: 2px solid var(--accent, #185cac); outline-offset: 3px; }
-.data-switch .switch-label { color: #fff; font-size: 12px; }
-.data-switch strong { color: #fff; font-size: clamp(16px, 2.3vw, 22px); white-space: nowrap; }
+.data-heading > a.data-switch:hover {
+  background: linear-gradient(112deg, #1a406d, #205e9d);
+  box-shadow: 0 4px 12px rgba(17, 52, 90, .26);
+}
+.data-heading > a.data-switch:focus-visible {
+  outline: 2px solid var(--accent, #185cac);
+  outline-offset: 4px;
+}
+.switch-copy { display: grid; gap: 4px; min-width: 0; }
+.data-switch .switch-label { color: #d0e4ff; font-size: 12px; }
+.data-switch strong { color: #fff; font-size: clamp(16px, 2.3vw, 21px); white-space: nowrap; }
+.switch-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(24px, 4vw, 36px);
+  height: clamp(24px, 4vw, 36px);
+  border: 1px solid #8db8eb70;
+  border-radius: 8px;
+  background: #a8ccff20;
+  color: #f3f8ff;
+  font-size: clamp(15px, 2.3vw, 21px);
+  transition: transform .15s ease;
+}
+.data-switch:hover .switch-arrow { transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) {
+  .data-heading > a.data-switch, .switch-arrow { transition: none; }
+  .data-switch:hover .switch-arrow { transform: none; }
+}
 @media (max-width: 520px) {
   .top > .data-heading, .hero > .data-heading { flex-basis: 100%; }
   .data-heading .heading-copy h1 { font-size: clamp(19px, 5.3vw, 26px); }
@@ -50,8 +76,11 @@ main{max-width:1440px;margin:auto;padding:22px 3%}a{color:var(--accent);text-dec
   <a href="backtests.html">回測</a>
 </nav>
 <header class="data-actions"><button id="theme">切換深色</button></header>
-<div class="row hero"><div><div class="data-heading"><div class="heading-copy"><h1>當沖券差排行</h1><div class="sub" id="status">讀取交易所資料中…</div></div>
-<a class="data-switch" href="./"><span class="switch-label">切換到</span><strong>停券追蹤 <span aria-hidden="true">⇄</span></strong></a></div><label>統計截止日<select id="end"></select></label></div>
+<div class="row hero"><div class="data-heading"><div class="heading-copy"><h1>當沖券差排行</h1><div class="sub" id="status">讀取交易所資料中…</div></div>
+<a class="data-switch" href="./">
+  <span class="switch-copy"><span class="switch-label">切換到</span><strong>停券追蹤</strong></span>
+  <span class="switch-arrow" aria-hidden="true">→</span>
+</a></div><label>統計截止日<select id="end"></select></label></div>
 <div id="notice"></div>
 <div id="body" hidden>
 <section><nav id="periods"><button data-n="1">單日</button><button data-n="3">近 3 日</button><button data-n="5">近 1 週</button><button data-n="10">近 2 週</button><button data-n="15">近 3 週</button><button data-n="month">近 1 個月</button></nav>
