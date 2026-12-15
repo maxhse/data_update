@@ -10,8 +10,12 @@ main{max-width:1440px;margin:auto;padding:22px 3%}a{color:var(--accent);text-dec
   <a href="./" class="current">資料</a>
   <a href="backtests.html">回測</a>
 </nav>
-<header><nav><a href="./">← 停券追蹤</a></nav><button id="theme">切換深色</button></header>
-<div class="row hero"><div><h1>當沖券差排行</h1><div class="sub" id="status">讀取交易所資料中…</div></div><label>統計截止日<select id="end"></select></label></div>
+<header class="data-actions"><button id="theme">切換深色</button></header>
+<div class="row hero"><div><div class="data-heading"><h1>當沖券差排行</h1>
+<nav class="data-tabs" aria-label="資料頁切換">
+  <a href="./">停券追蹤</a>
+  <a href="fees.html" aria-current="page">當沖券差</a>
+</nav></div><div class="sub" id="status">讀取交易所資料中…</div></div><label>統計截止日<select id="end"></select></label></div>
 <div id="notice"></div>
 <div id="body" hidden>
 <section><nav id="periods"><button data-n="1">單日</button><button data-n="3">近 3 日</button><button data-n="5">近 1 週</button><button data-n="10">近 2 週</button><button data-n="15">近 3 週</button><button data-n="month">近 1 個月</button></nav>

@@ -26,8 +26,12 @@ button,input,select,a.btn{font:inherit;color:var(--text)}button,a.btn,select,inp
   <a href="./" aria-current="page">資料</a>
   <a href="backtests.html">回測</a>
 </nav>
-<header class="top"><div><div class="eyebrow">TAIWAN EQUITY · MARGIN TRACKER</div><h1>停券標的追蹤</h1><p class="subtitle">上市證券停券資訊與近五個交易日融券、借券賣出餘額</p></div><button id="theme" type="button" aria-label="切換亮暗色">切換深色</button></header>
-<a href="fees.html" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding:12px 16px;background:var(--focus);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;text-decoration:none"><span><strong>當沖券差排行</strong>　<span id="feeHighlights" style="font-size:13px">上市＋上櫃 · 單日到近一個月 · 每日更新</span></span><strong style="color:var(--accent)">查看排行 →</strong></a>
+<header class="top"><div><div class="eyebrow">TAIWAN EQUITY · MARGIN TRACKER</div><div class="data-heading"><h1>停券標的追蹤</h1>
+<nav class="data-tabs" aria-label="資料頁切換">
+  <a href="./" aria-current="page">停券追蹤</a>
+  <a href="fees.html">當沖券差</a>
+</nav></div><p class="subtitle">上市證券停券資訊與近五個交易日融券、借券賣出餘額</p></div><button id="theme" type="button" aria-label="切換亮暗色">切換深色</button></header>
+<p class="data-preview"><strong>券差快覽</strong>　<span id="feeHighlights">上市＋上櫃 · 近 5 日排行</span></p>
 <section class="stats" aria-label="資料概況">
 <div class="stat"><div class="stat-label">停券標的</div><div class="stat-value" id="total">—</div><div class="stat-note">依 TWSE 公告清單</div></div>
 <div class="stat"><div class="stat-label">最新餘額交易日 D0</div><div class="stat-value" id="tradeDate">—</div><div class="stat-note" id="range">近五個交易日</div></div>

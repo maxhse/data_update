@@ -24,3 +24,49 @@
   border-bottom-color: var(--accent, currentColor);
 }
 .site-nav > a:focus-visible { outline-offset: -3px; }
+
+.data-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.data-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--surface, var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.data-tabs a {
+  display: block;
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--accent);
+}
+.data-tabs a:hover {
+  background: var(--hover);
+  text-decoration: underline;
+}
+.data-tabs a[aria-current="page"] {
+  background: #185cac;
+  color: #fff;
+}
+.data-tabs a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.data-actions {
+  justify-content: flex-end;
+}
+.data-preview {
+  margin: 14px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
