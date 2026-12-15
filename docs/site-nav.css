@@ -1,0 +1,26 @@
+
+.site-nav {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--line, #a9b9cd);
+  margin: 0 0 18px;
+  padding: 0;
+}
+.site-nav > a {
+  color: var(--muted, inherit);
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 10px 17px;
+  border-bottom: 3px solid transparent;
+}
+.site-nav > a:hover { background: var(--hover, var(--surface, transparent)); }
+.site-nav > a.current,
+.site-nav > a[aria-current="page"] {
+  color: var(--accent, inherit);
+  border-bottom-color: var(--accent, currentColor);
+}
+.site-nav > a:focus-visible { outline-offset: -3px; }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>回測研究｜停券標的追蹤</title>
+<link rel="stylesheet" href="site-nav.css">
+<style>
+:root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--surface:#f7f9fc;--head:#eaf0f7;--focus:#e5efff;--focus-alt:#edf4ff;--text:#17263b;--muted:#586b82;--line:#dce3ed;--accent:#155cbd;--hover:#e8f1fc;--danger:#a52222;--shadow:0 2px 10px #1e324b0a;--code:94px;--name:166px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101722;--panel:#172231;--surface:#1c2939;--head:#202e41;--focus:#233c58;--focus-alt:#21364e;--text:#e8eef7;--muted:#a6b8cb;--line:#344456;--accent:#8cbaff;--hover:#283d55;--danger:#ffaaa7;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:22px clamp(12px,3.5vw,38px) 32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,32px);margin:0}
+h2{font-size:18px;margin:12px 0 0}
+ul{list-style:none;margin:9px 0 22px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+li+li{border-top:1px solid var(--line)}
+li a{display:block;padding:14px 16px;text-decoration:none;color:var(--text)}
+li a:hover{background:var(--hover)}
+li a:focus-visible{outline-offset:-3px}
+li strong{color:var(--accent);font-size:16px}
+p{margin:3px 0 0;color:var(--muted);font-size:14px}
+button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+</style>
+</head>
+<body><main>
+<nav class="site-nav" aria-label="主導覽">
+  <a href="./">資料</a>
+  <a href="backtests.html" aria-current="page">回測</a>
+</nav>
+<header><h1>回測研究</h1><button id="theme" type="button">切換亮暗色</button></header>
+<section aria-labelledby="cover">
+<h2 id="cover">融券回補</h2>
+<ul>
+<li><a href="cover-next.html#summary"><strong>回測統計總覽</strong><p>三日全樣本與樣本外比較，含券資比、出場時點、回補壓力、回補方式與當沖券差。</p></a></li>
+<li><a href="cover-study.html"><strong>全樣本事件研究</strong><p>回補日前後走勢、市值、股本、盤勢與持有日數。</p></a></li>
+<li><a href="research.html"><strong>原始策略與原因比較</strong><p>小股本、高券資比組，並列股東常會、除權息與現增事件。</p></a></li>
+</ul>
+</section>
+<section aria-labelledby="fees">
+<h2 id="fees">當沖券差</h2>
+<ul>
+<li><a href="research.html#fee"><strong>當沖券差事件回測</strong><p>隔夜跳空、開盤後報酬與借券費率分組。</p></a></li>
+</ul>
+</section>
+</main>
+<script>
+const themeButton = document.getElementById('theme');
+const themeKey = 'margin-tracker-theme';
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? '切換亮色' : '切換深色';
+}
+let initialTheme;
+try { initialTheme = localStorage.getItem(themeKey); } catch (_) {}
+setTheme(initialTheme === 'dark' || initialTheme === 'light' ? initialTheme :
+  (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  try { localStorage.setItem(themeKey, theme); } catch (_) {}
+});
+</script>
+</body></html>

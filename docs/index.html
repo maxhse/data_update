@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>停券標的追蹤 | 台股資料</title>
+<link rel="stylesheet" href="site-nav.css">
 <style>
 :root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--surface:#f7f9fc;--head:#eaf0f7;--focus:#e5efff;--focus-alt:#edf4ff;--text:#17263b;--muted:#586b82;--line:#dce3ed;--accent:#155cbd;--hover:#e8f1fc;--danger:#a52222;--shadow:0 2px 10px #1e324b0a;--code:94px;--name:166px}
 :root[data-theme=dark]{color-scheme:dark;--bg:#101722;--panel:#172231;--surface:#1c2939;--head:#202e41;--focus:#233c58;--focus-alt:#21364e;--text:#e8eef7;--muted:#a6b8cb;--line:#344456;--accent:#8cbaff;--hover:#283d55;--danger:#ffaaa7;--shadow:none}
@@ -21,13 +22,12 @@ button,input,select,a.btn{font:inherit;color:var(--text)}button,a.btn,select,inp
 </head>
 <body>
 <main class="wrap">
+<nav class="site-nav" aria-label="主導覽">
+  <a href="./" aria-current="page">資料</a>
+  <a href="backtests.html">回測</a>
+</nav>
 <header class="top"><div><div class="eyebrow">TAIWAN EQUITY · MARGIN TRACKER</div><h1>停券標的追蹤</h1><p class="subtitle">上市證券停券資訊與近五個交易日融券、借券賣出餘額</p></div><button id="theme" type="button" aria-label="切換亮暗色">切換深色</button></header>
 <a href="fees.html" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding:12px 16px;background:var(--focus);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;text-decoration:none"><span><strong>當沖券差排行</strong>　<span id="feeHighlights" style="font-size:13px">上市＋上櫃 · 單日到近一個月 · 每日更新</span></span><strong style="color:var(--accent)">查看排行 →</strong></a>
-<a href="cover-next.html#summary" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none"><span><strong>融券回補回測統計</strong>　<small>三日全樣本 20,594 筆 · 原始期間與樣本外比較</small></span><strong style="color:var(--accent)">查看結果總覽 →</strong></a>
-<a href="cover-study.html" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none"><span><strong>回補日前有軋空行情嗎？</strong>　<small>20,931 件候選事件 · 比較市值、股本、當沖券差、盤勢和回補壓力</small></span><strong style="color:var(--accent)">查看全樣本回測 →</strong></a>
-<a href="research.html" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none">
-<span><strong>融券回補與當沖券差回測</strong>　<span style="font-size:13px;color:var(--muted)">2020–2026 · 上市＋上櫃 · 三日回補組排除純股東常會後，原始期間 16 筆，樣本外僅 1 筆</span></span>
-<strong style="color:var(--accent)">查看研究 →</strong></a>
 <section class="stats" aria-label="資料概況">
 <div class="stat"><div class="stat-label">停券標的</div><div class="stat-value" id="total">—</div><div class="stat-note">依 TWSE 公告清單</div></div>
 <div class="stat"><div class="stat-label">最新餘額交易日 D0</div><div class="stat-value" id="tradeDate">—</div><div class="stat-note" id="range">近五個交易日</div></div>
